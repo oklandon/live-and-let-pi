@@ -19,6 +19,7 @@
       "node_modules/pi-mcp-adapter/index.ts"
     ],
     "skills": [
+      "./skills",
       "node_modules/pi-ask-user/skills",
       "node_modules/pi-autoresearch/skills",
       "node_modules/pi-btw/skills",
@@ -31,10 +32,12 @@
   },
   "dependencies": {
     "@juanibiapina/pi-powerbar": "0.16.0",
+    "@playwright/cli": "0.1.23",
     "pi-ask-user": "0.15.1",
     "pi-autoresearch": "1.8.1",
     "pi-btw": "0.6.1",
     "pi-mcp-adapter": "3.2.0",
+    "pi-playwright": "0.1.2",
     "pi-rtk-optimizer": "0.9.0",
     "pi-simplify": "0.2.3",
     "pi-subagents": "0.73.1",

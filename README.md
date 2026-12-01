@@ -40,10 +40,33 @@ Declared in `package.json` `dependencies` and loaded via `node_modules/...` path
 | `pi-simplify` | simplify extension |
 | `pi-rtk-optimizer` | rtk optimizer extension |
 | `@juanibiapina/pi-powerbar` | status powerbar (+ `pi-usage`) |
+| `pi-playwright` + `@playwright/cli` | CLI runtime for our hardened local browser skill (upstream skill is not loaded) |
 
 `.npmrc` sets `legacy-peer-deps=true` because some of these declare peer ranges on `@earendil-works/pi-coding-agent` older than current pi.
 
 To update one: bump its version in `package.json`, `npm install`, commit, then `pi update --extensions` on each machine.
+
+## Hardened browser skill
+
+`skills/playwright-browser/` replaces the upstream skill's bundled-Chromium default.
+It uses installed Google Chrome with explicit sandboxing and disposable contexts.
+The wrapper rejects browser/config/profile overrides and attaching to existing
+browsers, and clears inherited Playwright MCP configuration. It does not use your
+personal Chrome profile. Chrome must be installed and kept updated independently.
+
+```bash
+node skills/playwright-browser/scripts/pw.mjs open about:blank
+node skills/playwright-browser/scripts/pw.mjs config-print
+node skills/playwright-browser/scripts/pw.mjs close
+node --test skills/playwright-browser/scripts/pw.test.mjs
+```
+
+Do not also load `npm:pi-playwright` as a standalone Pi package: that exposes a
+second skill with the same name and the older bundled-browser default. The pinned
+CLI currently depends on a Playwright prerelease; Chrome updates are independent.
+Project E2E configurations remain unchanged. This is defense in depth, **not** an
+OS sandbox for the agent: use a restricted VM/container for stronger protection
+from untrusted websites and prompt injection. Do not supply personal credentials.
 
 ## My extensions
 
